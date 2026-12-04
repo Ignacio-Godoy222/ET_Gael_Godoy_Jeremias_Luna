@@ -2,7 +2,11 @@ package org.example.et_gaelgodoy_jeremiasluna.MODEL;
 
 public abstract class Bicicleta {
 
-    public class bicimontaña
+
+
+    public void mensaje(){
+        System.out.println("mensaje bicicleta");
+    }
 
 
 }
