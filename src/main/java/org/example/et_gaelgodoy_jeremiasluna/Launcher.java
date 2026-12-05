@@ -1,9 +1,16 @@
 package org.example.et_gaelgodoy_jeremiasluna;
 
 import javafx.application.Application;
+import javafx.stage.Stage;
 
-public class Launcher {
+public class Launcher extends Application {
+
     public static void main(String[] args) {
-        Application.launch(HelloApplication.class, args);
+        launch(args);
+    }
+
+    @Override
+    public void start(Stage primaryStage) {
+
     }
 }
