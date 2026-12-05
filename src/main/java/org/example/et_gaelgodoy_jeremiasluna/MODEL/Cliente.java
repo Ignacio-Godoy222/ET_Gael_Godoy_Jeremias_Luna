@@ -64,7 +64,7 @@ public class Cliente {
         if (limpio.length() != DIGITOS_TELEFONO){
             return false;
         }
-        for (int i = 0; 1 < limpio.length(); i++){
+        for (int i = 0; i < limpio.length(); i++){
             char letra = limpio.charAt(i);
             if (letra < '0' || letra > '9'){
                 return false;
