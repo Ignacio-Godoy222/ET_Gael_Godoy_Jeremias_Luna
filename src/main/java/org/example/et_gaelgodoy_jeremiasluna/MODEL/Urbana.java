@@ -1,4 +1,4 @@
 package org.example.et_gaelgodoy_jeremiasluna.MODEL;
 
-public class Urbana {
+public class Urbana  {
 }
