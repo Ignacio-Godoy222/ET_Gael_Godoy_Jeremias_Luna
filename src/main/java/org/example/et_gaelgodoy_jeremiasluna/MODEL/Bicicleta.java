@@ -25,8 +25,6 @@ public abstract class Bicicleta implements Arrendable{
     private int diasArriendo;
 
     //constructor
-
-
     protected Bicicleta(String codigo, String marca, String modelo, int anioFabricacion, String estado) {
         this.setCodigo(codigo);
         this.setMarca(marca);
