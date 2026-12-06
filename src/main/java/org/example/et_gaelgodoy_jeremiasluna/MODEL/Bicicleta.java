@@ -25,12 +25,11 @@ public abstract class Bicicleta implements Arrendable{
     private int diasArriendo;
 
     //constructor
-    protected Bicicleta(String codigo, String marca, String modelo, int anioFabricacion, String estado) {
+    protected Bicicleta(String codigo, String marca, String modelo, int anioFabricacion ) {
         this.setCodigo(codigo);
         this.setMarca(marca);
         this.setModelo(modelo);
         this.setAnioFabricacion(anioFabricacion);
-        this.setEstado(estado);
 
         this.estado = ESTADO_DISPONIBLE;
         this.cliente = null;
@@ -148,7 +147,7 @@ public abstract class Bicicleta implements Arrendable{
         this.estado = ESTADO_ARRENDADA;
     }
 
-    public void devolve(){
+    public void devolver(){
         if(!ESTADO_ARRENDADA.equals(estado)){
             throw new IllegalArgumentException("Solo se puede devolver una bicicleta Arrendada (está " + estado+ ").");
         }

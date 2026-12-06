@@ -12,7 +12,7 @@ public class Cliente {
 
 
     //constructor
-    public Cliente(int id, String nombreCompleto, String telefono) {
+    public Cliente( String nombreCompleto, String telefono) {
         this.setNombreCompleto(nombreCompleto);
         this.setTelefono(telefono);
     }

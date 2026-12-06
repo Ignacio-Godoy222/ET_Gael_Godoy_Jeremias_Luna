@@ -20,8 +20,8 @@ public class Urbana extends Bicicleta  {
 
     //constructor
 
-    private Urbana(String codigo, String marca, String modelo, int anioFabricacion, String estado, int cambios) {
-        super(codigo, marca, modelo, anioFabricacion, estado);
+    public Urbana(String codigo, String marca, String modelo, int anioFabricacion, int cambios) {
+        super(codigo, marca, modelo, anioFabricacion);
         this.setCambios(cambios);
     }
 

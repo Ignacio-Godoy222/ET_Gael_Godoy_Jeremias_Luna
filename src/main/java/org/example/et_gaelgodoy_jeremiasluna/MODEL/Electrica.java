@@ -24,8 +24,8 @@ public class Electrica extends Bicicleta {
     //constructor
 
 
-    private Electrica(String codigo, String marca, String modelo, int anioFabricacion, String estado, int autonomiaKm) {
-        super(codigo, marca, modelo, anioFabricacion, estado);
+    public Electrica(String codigo, String marca, String modelo, int anioFabricacion, int autonomiaKm) {
+        super(codigo, marca, modelo, anioFabricacion);
         this.setAutonomiaKm(autonomiaKm);
     }
 

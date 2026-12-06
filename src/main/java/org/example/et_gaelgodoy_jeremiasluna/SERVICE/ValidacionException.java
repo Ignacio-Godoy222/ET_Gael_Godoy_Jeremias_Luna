@@ -1,7 +1,17 @@
 package org.example.et_gaelgodoy_jeremiasluna.SERVICE;
 
 public class ValidacionException extends RuntimeException {
-    public ValidacionException(String message) {
-        super(message);
-    }
+
+    private final String campo;
+
+    public ValidacionException(String campo, String mensaje){
+            super(mensaje);
+            this.campo = campo;
+        }
+
+    public String getCampo(){return  campo;}
+
+
 }
+
+

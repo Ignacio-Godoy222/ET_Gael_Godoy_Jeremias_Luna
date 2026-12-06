@@ -8,7 +8,7 @@ public class Montanna extends Bicicleta{
     public static final String TIPO = "Montaña";
     public static final String PREFIJO = "M";
 
-    public static final String SUSPENSION_RIGIDA ="Rígido";
+    public static final String SUSPENSION_RIGIDA ="Rígida";
     public static final String SUSPENSION_DELANTERA = "Delantera";
     public static final String SUSPENSION_DOBLE = "Doble";
 
@@ -23,8 +23,8 @@ public class Montanna extends Bicicleta{
 
     //constructor
 
-    private Montanna(String codigo, String marca, String modelo, int anioFabricacion, String estado, String suspension) {
-        super(codigo, marca, modelo, anioFabricacion, estado);
+    public Montanna(String codigo, String marca, String modelo, int anioFabricacion, String suspension) {
+        super(codigo, marca, modelo, anioFabricacion);
         this.setSuspension(suspension);
     }
 

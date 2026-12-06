@@ -3,6 +3,7 @@ package org.example.et_gaelgodoy_jeremiasluna.SERVICE;
 import org.example.et_gaelgodoy_jeremiasluna.DAO.BicicletaDAO;
 import org.example.et_gaelgodoy_jeremiasluna.DAO.BicicletaDAOImpl;
 import org.example.et_gaelgodoy_jeremiasluna.DAO.ClienteDAO;
+import org.example.et_gaelgodoy_jeremiasluna.DAO.ClienteDAOImpl;
 import org.example.et_gaelgodoy_jeremiasluna.MODEL.*;
 import org.example.et_gaelgodoy_jeremiasluna.bbdd.PersistenciaException;
 
@@ -26,7 +27,7 @@ public class BicicletaService {
 
     //atributos
     private final BicicletaDAO bicicletaDAO = new BicicletaDAOImpl();
-    private final ClienteDAO clienteDAO = ClienteDAOImpl();
+    private final ClienteDAO clienteDAO = new ClienteDAOImpl();
 
 
     private final List<Bicicleta> bicicletas = new ArrayList<>();
@@ -55,10 +56,10 @@ public class BicicletaService {
 
     public void registrarCliente(String nombre, String telefono) throws PersistenciaException {
         if (nombre == null || nombre.isBlank()) {
-            throw new ValidacionException("nombreCliente " + " Nombre del cliente: no puede estar vacio.");
+            throw new ValidacionException("nombreCliente " , " Nombre del cliente: no puede estar vacio.");
         }
         if (!Cliente.esTelefonoValido(telefono)) {
-            throw new ValidacionException("telefono " + " Teléfono: debe tener exactamente 9 dígitos (ej: 923719479)");
+            throw new ValidacionException("telefono " , " Teléfono: debe tener exactamente 9 dígitos (ej: 923719479)");
         }
 
         Cliente cliente = new Cliente(nombre, telefono);
@@ -77,62 +78,62 @@ public class BicicletaService {
                                    Integer cambios, String suspension, String autonomiaTexto) throws PersistenciaException {
         //Tipo
         if (!URBANA.equals(tipo) && !MONTANA.equals(tipo) && !ELECTRICA.equals(tipo)) {
-            throw new ValidacionException("tipo " + " Tipo: debe seleccionar Urbana, Montaña o Eléctrica.");
+            throw new ValidacionException("tipo " , " Tipo: debe seleccionar Urbana, Montaña o Eléctrica.");
         }
 
 
         //Codigo
         if (codigo == null || codigo.isBlank()) {
-            throw new ValidacionException("codigo " + " Código: no puede estar vació.");
+            throw new ValidacionException("codigo " , " Código: no puede estar vació.");
         }
         String prefijo = prefijoDe(tipo);
         if (!Bicicleta.esCodigoValido(codigo, prefijo)) {
-            throw new ValidacionException("codigo " + "Código: para " + tipo + " debe ser la letra " + prefijo
+            throw new ValidacionException("codigo " , "Código: para " + tipo + " debe ser la letra " + prefijo
                     + " seguida de tres dígitos (ej: " + prefijo + "104).");
         }
         if (buscarPorCodigo(codigo.trim()) != null){
-            throw new ValidacionException("codigo" + "Codigo: ya existe una bicicleta con el código " + codigo.trim() + ".");
+            throw new ValidacionException("codigo" , "Codigo: ya existe una bicicleta con el código " + codigo.trim() + ".");
         }
 
 
         //marca y modelo
         if (marca == null || marca.isBlank()) {
-            throw new ValidacionException("marca " + "Marca: este campo no puede estar vacio.");
+            throw new ValidacionException("marca " , "Marca: este campo no puede estar vacio.");
         }
         if (modelo == null || modelo.isBlank()) {
-            throw new ValidacionException("modelo " + "Modelo: este campo no puede estar vacio.");
+            throw new ValidacionException("modelo " , "Modelo: este campo no puede estar vacio.");
         }
 
         //anio
         int anio = leerEntero(anioTexto, "anio", "Año: debe ser un número entero (ej: 2022).");
         if (anio < Bicicleta.ANIO_MINIMO || anio > Bicicleta.ANIO_ACTUAL) {
-            throw new ValidacionException("anio" + "Año: debe estar entre (" + Bicicleta.ANIO_MINIMO + " y " + Bicicleta.ANIO_ACTUAL + ").");
+            throw new ValidacionException("anio" , "Año: debe estar entre (" + Bicicleta.ANIO_MINIMO + " y " + Bicicleta.ANIO_ACTUAL + ").");
         }
         validarCapacidad(tipo);
 
         Bicicleta bicicleta;
         if (URBANA.equals(tipo)) {
             if (cambios == null || cambios < Urbana.CAMBIOS_MINIMO || cambios > Urbana.CAMBIOS_MAXIMO) {
-                throw new ValidacionException("cambios " + "Cambios: Este campo debe estar entre (" + Urbana.CAMBIOS_MINIMO + " y " + Urbana.CAMBIOS_MAXIMO + ").");
+                throw new ValidacionException("cambios " , "Cambios: Este campo debe estar entre (" + Urbana.CAMBIOS_MINIMO + " y " + Urbana.CAMBIOS_MAXIMO + ").");
             }
             bicicleta = new Urbana(codigo, marca, modelo, anio, cambios);
 
         } else if (MONTANA.equals(tipo)) {
             if (suspension == null || suspension.isBlank()) {
-                throw new ValidacionException("suspension" + "Suspensión: seleccione rígida, delantera o doble. ");
+                throw new ValidacionException("suspension" , "Suspensión: seleccione rígida, delantera o doble. ");
             }
             bicicleta = new Montanna(codigo, marca, modelo, anio, suspension);
         } else {
             int autonomia = leerEntero(autonomiaTexto, "autonomia", "Autonomia: debe ser un número de km (ej: 60).");
             if (autonomia < Electrica.AUTONOMIA_MINIMA || autonomia > Electrica.AUTONOMIA_MAXIMA) {
-                throw new ValidacionException("autonomia" + "Autonomia: debe estar entre (" + Electrica.AUTONOMIA_MINIMA + " y " + Electrica.AUTONOMIA_MAXIMA + ").");
+                throw new ValidacionException("autonomia" , "Autonomia: debe estar entre (" + Electrica.AUTONOMIA_MINIMA + " y " + Electrica.AUTONOMIA_MAXIMA + ").");
             }
-            bicicleta = new Electrica(codigo, marca, anio, autonomia);
+            bicicleta = new Electrica(codigo, marca, modelo, anio, autonomia);
         }
 
         //guardar
         try {
-            BicicletaDAO.insertar(bicicleta);
+            bicicletaDAO.insertar(bicicleta);
         } catch (PersistenciaException e) {
             recargarSinFallar();
             throw e;
@@ -145,17 +146,18 @@ public class BicicletaService {
     public void arrendar(Bicicleta bicicleta, Cliente cliente, String diasTexto) throws PersistenciaException {
         validarSeleccion(bicicleta);
         if (!Bicicleta.ESTADO_DISPONIBLE.equals(bicicleta.getEstado())) {
-            throw new ValidacionException("tabla " + "Solo se puede arrendar una bicicleta Disponible (" + bicicleta.getCodigo() + " está " + bicicleta.getEstado() + ").");
+            throw new ValidacionException("tabla " , "Solo se puede arrendar una bicicleta Disponible (" + bicicleta.getCodigo() + " está " + bicicleta.getEstado() + ").");
         }
         if (cliente == null){
-            throw new ValidacionException("cliente " + "Cliente: Seleccione el cliente que arrienda.");
+
+            throw new ValidacionException("cliente " , "Cliente: Seleccione el cliente que arrienda.");
         }
         int dias =leerEntero(diasTexto, "dias", "Días: debe ser un número entero (ej: 12).");
         if (dias < 1){
-            throw new ValidacionException("dias " + "Días: debe ser 1 o mas.");
+            throw new ValidacionException("dias " , "Días: debe ser 1 o mas.");
         }
         if(contarArrendadas(cliente) >= MAX_ARRENDADAS_POR_CLIENTE){
-            throw new ValidacionException("cliente" + " Cliente: " + cliente.getNombreCompleto() + " ya tiene " + MAX_ARRENDADAS_POR_CLIENTE + " bicicletas arrendadas (máximo permitido).");
+            throw new ValidacionException("cliente" , " Cliente: " + cliente.getNombreCompleto() + " ya tiene " + MAX_ARRENDADAS_POR_CLIENTE + " bicicletas arrendadas (máximo permitido).");
         }
 
         bicicleta.arrendar(cliente, dias);
@@ -167,22 +169,31 @@ public class BicicletaService {
     public void devolver(Bicicleta bicicleta) throws PersistenciaException{
         validarSeleccion(bicicleta);
         if (!Bicicleta.ESTADO_ARRENDADA.equals(bicicleta.getEstado())){
-            throw new ValidacionException("tabla " + "Solo se puede devolver una Bicicleta Arrendada (" + bicicleta.getCodigo() + " está " + bicicleta.getEstado()+").");
+            throw new ValidacionException("tabla " ,"Solo se puede devolver una Bicicleta Arrendada (" + bicicleta.getCodigo() + " está " + bicicleta.getEstado()+").");
 
         }
         bicicleta.devolver();
         guardarCambio(bicicleta);
     }
 
+    public void enviarAMantencion(Bicicleta bicicleta) throws PersistenciaException{
+        validarSeleccion(bicicleta);
+        if (!Bicicleta.ESTADO_DISPONIBLE.equals(bicicleta.getEstado())){
+            throw new ValidacionException("tabla" , " Solo se puede enviar a mantención una bicicleta Disponible (" + bicicleta.getCodigo() + " está "+ bicicleta.getEstado() + ").");
+        }
+        bicicleta.enviarAMantencion();
+        guardarCambio(bicicleta);
+    }
+
     public void terminarMantencion(Bicicleta bicicleta)throws PersistenciaException{
         validarSeleccion(bicicleta);
         if (!Bicicleta.ESTADO_EN_MANTENCION.equals(bicicleta.getEstado())){
-            throw new ValidacionException("tabla" + " La bicicleta " + bicicleta.getCodigo() + " no esta en Mantención (está " + bicicleta.getEstado() ").");
+            throw new ValidacionException("tabla" , " La bicicleta " + bicicleta.getCodigo() + " no esta en Mantención (está " + bicicleta.getEstado() +").");
 
         }
         validarCapacidad(bicicleta.getTipo());
         bicicleta.terminarMantencion();
-        guardarCambio();
+        guardarCambio(bicicleta);
     }
 
 
@@ -190,7 +201,7 @@ public class BicicletaService {
     public void eliminar(Bicicleta bicicleta)throws PersistenciaException {
         validarSeleccion(bicicleta);
         if (Bicicleta.ESTADO_ARRENDADA.equals(bicicleta.getEstado())){
-            throw new ValidacionException("tabla " + "No se puede eliminar " + bicicleta.getCodigo() + ": está arrendada. Regístrela como devuelta primero.");
+            throw new ValidacionException("tabla " , "No se puede eliminar " + bicicleta.getCodigo() + ": está arrendada. Regístrela como devuelta primero.");
         }
         try {
             bicicletaDAO.eliminar(bicicleta.getCodigo());
@@ -206,7 +217,7 @@ public class BicicletaService {
     public boolean tieneDescuento(Bicicleta bicicleta){
         return Bicicleta.ESTADO_ARRENDADA.equals(bicicleta.getEstado())
                 && bicicleta.getCliente() != null
-                && contarArrendadas(bicicleta.getCliente()) > ARRIENDOS_PARA_DESCUENTO;
+                && contarArrendadas(bicicleta.getCliente()) >= ARRIENDOS_PARA_DESCUENTO;
     }
 
 
@@ -279,13 +290,13 @@ public class BicicletaService {
 
     private void validarCapacidad(String tipo){
         if (contarActivasPorTipo(tipo) >= capacidadMaxima(tipo)){
-            throw new ValidacionException("tipo " + "Capacidad: ya hay " + capacidadMaxima(tipo) + " bicicletas de tipo " +tipo+ " activas (maximo perimitido)." )
+            throw new ValidacionException("tipo " , "Capacidad: ya hay " + capacidadMaxima(tipo) + " bicicletas de tipo " +tipo+ " activas (maximo perimitido)." );
         }
     }
 
 
     private void validarSeleccion(Bicicleta bicicleta){
-        if (bicicleta == null){ throw new ValidacionException("tabla " + "Seleccione una bicicleta en la tabla.");
+        if (bicicleta == null){ throw new ValidacionException("tabla " , "Seleccione una bicicleta en la tabla.");
         }
     }
 
@@ -293,6 +304,7 @@ public class BicicletaService {
         try {
             bicicletaDAO.actualizar(bicicleta);
         }catch (PersistenciaException e){
+            recargarSinFallar();
             throw e;
         }
         cargar();
@@ -322,6 +334,20 @@ public class BicicletaService {
             return Montanna.PREFIJO;
         }else {
             return Electrica.PREFIJO;
+        }
+    }
+
+    private int leerEntero(String texto, String campo, String mensaje) {
+
+        if (texto == null) {
+            throw new ValidacionException(campo, mensaje);
+        }
+
+        try {
+            return Integer.parseInt(texto.trim());
+
+        } catch (NumberFormatException e) {
+            throw new ValidacionException(campo, mensaje);
         }
     }
 }
