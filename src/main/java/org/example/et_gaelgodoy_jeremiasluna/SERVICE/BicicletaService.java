@@ -79,6 +79,8 @@ public class BicicletaService {
         if (!URBANA.equals(tipo) && !MONTANA.equals(tipo) && !ELECTRICA.equals(tipo)) {
             throw new ValidacionException("tipo " + " Tipo: debe seleccionar Urbana, Montaña o Eléctrica.");
         }
+
+
         //Codigo
         if (codigo == null || codigo.isBlank()) {
             throw new ValidacionException("codigo " + " Código: no puede estar vació.");
@@ -88,12 +90,20 @@ public class BicicletaService {
             throw new ValidacionException("codigo " + "Código: para " + tipo + " debe ser la letra " + prefijo
                     + " seguida de tres dígitos (ej: " + prefijo + "104).");
         }
+        if (buscarPorCodigo(codigo.trim()) != null){
+            throw new ValidacionException("codigo" + "Codigo: ya existe una bicicleta con el código " + codigo.trim() + ".");
+        }
+
+
+        //marca y modelo
         if (marca == null || marca.isBlank()) {
             throw new ValidacionException("marca " + "Marca: este campo no puede estar vacio.");
         }
         if (modelo == null || modelo.isBlank()) {
             throw new ValidacionException("modelo " + "Modelo: este campo no puede estar vacio.");
         }
+
+        //anio
         int anio = leerEntero(anioTexto, "anio", "Año: debe ser un número entero (ej: 2022).");
         if (anio < Bicicleta.ANIO_MINIMO || anio > Bicicleta.ANIO_ACTUAL) {
             throw new ValidacionException("anio" + "Año: debe estar entre (" + Bicicleta.ANIO_MINIMO + " y " + Bicicleta.ANIO_ACTUAL + ").");
@@ -290,7 +300,28 @@ public class BicicletaService {
 
     private void recargarSinFallar(){
         try {
+            cargar();
+        }catch (PersistenciaException e){
+            bicicletas.clear();
+            clientes.clear();
+        }
+    }
 
+    private Bicicleta buscarPorCodigo(String codigo){
+        for (Bicicleta bicicleta : bicicletas){
+            if (bicicleta.getCodigo().equals(codigo)){return bicicleta;
+            }
+        }
+        return null;
+    }
+
+    private String prefijoDe(String tipo){
+        if (URBANA.equals(tipo)){
+            return Urbana.PREFIJO;
+        } else if (MONTANA.equals(tipo)) {
+            return Montanna.PREFIJO;
+        }else {
+            return Electrica.PREFIJO;
         }
     }
 }
