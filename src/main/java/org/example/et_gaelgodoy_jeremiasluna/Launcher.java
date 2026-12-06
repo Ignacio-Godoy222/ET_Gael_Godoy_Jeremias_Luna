@@ -1,16 +1,8 @@
 package org.example.et_gaelgodoy_jeremiasluna;
 
-import javafx.application.Application;
-import javafx.stage.Stage;
-
-public class Launcher extends Application {
+public class Launcher {
 
     public static void main(String[] args) {
-        launch(args);
-    }
-
-    @Override
-    public void start(Stage primaryStage) {
-
+        BiciRutaApplication.main(args);
     }
 }

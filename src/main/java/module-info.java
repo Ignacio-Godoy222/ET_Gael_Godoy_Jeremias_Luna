@@ -1,16 +1,12 @@
 module org.example.et_gaelgodoy_jeremiasluna {
+
     requires javafx.controls;
     requires javafx.fxml;
-    requires javafx.web;
-
-    requires org.controlsfx.controls;
-    requires com.dlsc.formsfx;
-    requires net.synedra.validatorfx;
-    requires org.kordamp.ikonli.javafx;
-    requires org.kordamp.bootstrapfx.core;
-    requires eu.hansolo.tilesfx;
-    requires com.almasb.fxgl.all;
+    requires java.sql;
 
     opens org.example.et_gaelgodoy_jeremiasluna to javafx.fxml;
+    opens org.example.et_gaelgodoy_jeremiasluna.controller to javafx.fxml;
+    opens org.example.et_gaelgodoy_jeremiasluna.MODEL to javafx.base;
+
     exports org.example.et_gaelgodoy_jeremiasluna;
 }

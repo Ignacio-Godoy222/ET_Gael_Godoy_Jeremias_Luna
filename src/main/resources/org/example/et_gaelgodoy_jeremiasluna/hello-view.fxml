@@ -3,21 +3,184 @@
 <?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.et_gaelgodoy_jeremiasluna.HelloController">
+<VBox prefHeight="820.0" prefWidth="1220.0" spacing="10.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.et_gaelgodoy_jeremiasluna.controller.MainController">
     <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+        <Insets bottom="15.0" left="0" right="0" top="0" />
     </padding>
-   <AnchorPane prefHeight="376.0" prefWidth="992.0">
-      <children>
-         <TitledPane animated="false" layoutX="338.0" layoutY="40.0" text="untitled">
-           <content>
-             <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
-           </content>
-         </TitledPane>
-      </children>
-   </AnchorPane>
+    <children>
 
-    <Label fx:id="welcomeText" />
-    <Button onAction="#onHelloButtonClick" text="Hello!" />
+        <!-- ===================== 1. ENCABEZADO ===================== -->
+        <VBox prefHeight="60.0" prefWidth="1196.0" style="-fx-background-color: #1565C0;">
+            <padding>
+                <Insets bottom="12.0" left="20.0" right="20.0" top="12.0" />
+            </padding>
+            <children>
+                <Label style="-fx-text-fill: white; -fx-font-weight: bold;" text="BICIRUTA — ARRIENDO DE BICICLETAS">
+                    <font><Font size="20.0" /></font>
+                </Label>
+                <Label style="-fx-text-fill: white;" text="Registro de bicicletas, clientes, arriendos y mantención">
+                    <font><Font size="14.0" /></font>
+                </Label>
+            </children>
+        </VBox>
+
+        <!-- ===================== 2. INDICADORES I4 ===================== -->
+        <!-- Siempre visibles; el controlador los actualiza después de cada operación. -->
+        <HBox spacing="15.0">
+            <padding>
+                <Insets left="20.0" right="20.0" />
+            </padding>
+            <children>
+                <Label fx:id="lblCantidad" style="-fx-background-color: #E3F2FD; -fx-border-color: #90CAF9; -fx-padding: 8 14 8 14; -fx-font-weight: bold;" text="Bicicletas registradas: 0">
+                    <font><Font size="15.0" /></font>
+                </Label>
+                <Label fx:id="lblTotal" style="-fx-background-color: #E8F5E9; -fx-border-color: #A5D6A7; -fx-padding: 8 14 8 14; -fx-font-weight: bold;" text="Suma de valores calculados: $0">
+                    <font><Font size="15.0" /></font>
+                </Label>
+            </children>
+        </HBox>
+
+        <!-- ===================== 3. PANELES DE TRABAJO ===================== -->
+        <HBox spacing="12.0">
+            <padding>
+                <Insets left="20.0" right="20.0" />
+            </padding>
+            <children>
+
+                <!-- 3a. CLIENTES (C4) -->
+                <TitledPane collapsible="false" prefWidth="300.0" text="Clientes">
+                    <content>
+                        <VBox spacing="8.0">
+                            <children>
+                                <Label text="Nombre completo:" />
+                                <TextField fx:id="txtNombreCliente" promptText="Ej: Ana Pérez Soto" />
+                                <Label text="Teléfono (9 dígitos):" />
+                                <TextField fx:id="txtTelefono" promptText="Ej: 912345678" />
+                                <Button mnemonicParsing="false" onAction="#onRegistrarCliente" style="-fx-background-color: #6A1B9A; -fx-text-fill: white; -fx-font-weight: bold;" text="Registrar cliente" />
+                            </children>
+                        </VBox>
+                    </content>
+                </TitledPane>
+
+                <!-- 3b. REGISTRAR BICICLETA (C1, C5) -->
+                <TitledPane collapsible="false" prefWidth="430.0" text="Registrar bicicleta">
+                    <content>
+                        <VBox spacing="8.0">
+                            <children>
+                                <!-- GridPane: grilla de 2 columnas (etiqueta | campo) -->
+                                <GridPane hgap="10.0" vgap="6.0">
+                                    <columnConstraints>
+                                        <ColumnConstraints minWidth="150.0" />
+                                        <ColumnConstraints hgrow="ALWAYS" minWidth="220.0" />
+                                    </columnConstraints>
+                                    <children>
+                                        <!-- Datos comunes -->
+                                        <Label text="Tipo:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                        <ComboBox fx:id="cmbTipo" prefWidth="220.0" promptText="Seleccione..." GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                        <Label text="Código:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                        <TextField fx:id="txtCodigo" promptText="U104 / M001 / E032" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                        <Label text="Marca:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                        <TextField fx:id="txtMarca" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                        <Label text="Modelo:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                        <TextField fx:id="txtModelo" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                        <Label text="Año de fabricación:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                                        <TextField fx:id="txtAnio" promptText="2015 - año actual" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+                                        <!-- Datos propios: se habilitan según el tipo elegido -->
+                                        <Label text="Cambios (Urbana):" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                                        <Spinner fx:id="spnCambios" prefWidth="100.0" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                                        <Label text="Suspensión (Montaña):" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                                        <ComboBox fx:id="cmbSuspension" prefWidth="160.0" promptText="Seleccione..." GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                                        <Label text="Autonomía km (Eléctrica):" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+                                        <TextField fx:id="txtAutonomia" promptText="20 - 120" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                                    </children>
+                           <rowConstraints>
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                           </rowConstraints>
+                                </GridPane>
+                                <HBox spacing="8.0">
+                                    <children>
+                                        <Button mnemonicParsing="false" onAction="#onRegistrarBicicleta" prefWidth="120.0" style="-fx-background-color: GREEN; -fx-text-fill: white; -fx-font-weight: bold;" text="REGISTRAR" />
+                                        <Button mnemonicParsing="false" onAction="#onLimpiar" prefWidth="120.0" style="-fx-background-color: #708090; -fx-text-fill: white; -fx-font-weight: bold;" text="LIMPIAR" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                    </content>
+                </TitledPane>
+
+                <!-- 3c. ARRIENDO Y ESTADO (C6, R2) -->
+                <TitledPane collapsible="false" prefWidth="430.0" text="Arriendo y estado (seleccione una fila de la tabla)">
+                    <content>
+                        <VBox spacing="8.0">
+                            <children>
+                                <Label fx:id="lblSeleccion" style="-fx-font-style: italic;" text="Ninguna bicicleta seleccionada." wrapText="true" />
+                                <Label text="Cliente:" />
+                                <ComboBox fx:id="cmbCliente" prefWidth="380.0" promptText="Seleccione un cliente..." />
+                                <Label text="Cantidad de días:" />
+                                <TextField fx:id="txtDias" maxWidth="120.0" promptText="Ej: 3" />
+                                <HBox spacing="8.0">
+                                    <children>
+                                        <Button mnemonicParsing="false" onAction="#onArrendar" prefWidth="125.0" style="-fx-background-color: #1E90FF; -fx-text-fill: white; -fx-font-weight: bold;" text="ARRENDAR" />
+                                        <Button mnemonicParsing="false" onAction="#onDevolver" prefWidth="125.0" style="-fx-background-color: #00897B; -fx-text-fill: white; -fx-font-weight: bold;" text="DEVOLVER" />
+                                        <Button mnemonicParsing="false" onAction="#onEliminar" prefWidth="125.0" style="-fx-background-color: RED; -fx-text-fill: white; -fx-font-weight: bold;" text="ELIMINAR" />
+                                    </children>
+                                </HBox>
+                                <HBox spacing="8.0">
+                                    <children>
+                                        <Button mnemonicParsing="false" onAction="#onEnviarMantencion" prefWidth="190.0" style="-fx-background-color: #EF6C00; -fx-text-fill: white; -fx-font-weight: bold;" text="ENVIAR A MANTENCIÓN" />
+                                        <Button mnemonicParsing="false" onAction="#onTerminarMantencion" prefWidth="190.0" style="-fx-background-color: #8D6E63; -fx-text-fill: white; -fx-font-weight: bold;" text="TERMINAR MANTENCIÓN" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                    </content>
+                </TitledPane>
+            </children>
+        </HBox>
+
+        <!-- ===================== 4. ÁREA DE MENSAJES ===================== -->
+        <!-- Cada mensaje reemplaza al anterior; nada se muestra por consola. -->
+        <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="36.0" wrapText="true">
+            <VBox.margin>
+                <Insets left="20.0" right="20.0" />
+            </VBox.margin>
+        </Label>
+
+        <!-- ===================== 5. TABLA ===================== -->
+        <Label style="-fx-font-weight: bold;" text="Bicicletas registradas">
+            <font><Font size="17.0" /></font>
+            <VBox.margin>
+                <Insets left="20.0" />
+            </VBox.margin>
+        </Label>
+        <!-- VBox.vgrow="ALWAYS": la tabla crece si se agranda la ventana -->
+        <TableView fx:id="tblBicicletas" minHeight="220.0" VBox.vgrow="ALWAYS">
+            <VBox.margin>
+                <Insets left="20.0" right="20.0" />
+            </VBox.margin>
+            <columns>
+                <TableColumn fx:id="colCodigo" prefWidth="70.0" text="CÓDIGO" />
+                <TableColumn fx:id="colTipo" prefWidth="85.0" text="TIPO" />
+                <TableColumn fx:id="colMarca" prefWidth="110.0" text="MARCA" />
+                <TableColumn fx:id="colModelo" prefWidth="110.0" text="MODELO" />
+                <TableColumn fx:id="colAnio" prefWidth="55.0" text="AÑO" />
+                <TableColumn fx:id="colDetalle" prefWidth="150.0" text="DATO PROPIO" />
+                <TableColumn fx:id="colEstado" prefWidth="110.0" text="ESTADO" />
+                <TableColumn fx:id="colCliente" prefWidth="190.0" text="CLIENTE" />
+                <TableColumn fx:id="colDias" prefWidth="50.0" text="DÍAS" />
+                <TableColumn fx:id="colValor" prefWidth="125.0" text="VALOR DIARIO" />
+                <TableColumn fx:id="colTotal" prefWidth="120.0" text="TOTAL ARRIENDO" />
+            </columns>
+        </TableView>
+    </children>
 </VBox>

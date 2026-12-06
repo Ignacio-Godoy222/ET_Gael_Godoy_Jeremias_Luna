@@ -63,8 +63,7 @@
                     <execution>
                         <id>default-cli</id>
                         <configuration>
-                            <mainClass>org.example.et_gaelgodoy_jeremiasluna/org.example.et_gaelgodoy_jeremiasluna.HelloApplication</mainClass>
-                        </configuration>
+                            <mainClass>org.example.et_gaelgodoy_jeremiasluna/org.example.et_gaelgodoy_jeremiasluna.BiciRutaApplication</mainClass>                        </configuration>
                     </execution>
                 </executions>
             </plugin>
