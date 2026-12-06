@@ -288,7 +288,11 @@ public class BicicletaService {
         cargar();
     }
 
-    private Bicicleta
+    private void recargarSinFallar(){
+        try {
+
+        }
+    }
 }
 
 

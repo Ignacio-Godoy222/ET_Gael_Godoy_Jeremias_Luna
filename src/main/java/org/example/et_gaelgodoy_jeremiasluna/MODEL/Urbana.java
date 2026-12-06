@@ -59,7 +59,7 @@ public void setCambios(int cambios) {
         throw new IllegalArgumentException("Los cambios deben estar entre (" +
                 CAMBIOS_MINIMO + " y " + CAMBIOS_MAXIMO);
         }
-        this.cambios = cambios;
+        this.cambios = cambios ;
     }
 
 }

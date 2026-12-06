@@ -214,5 +214,5 @@ public abstract class Bicicleta implements Arrendable{
         return true;
     }
     @Override
-    public String toString(){return codigo +" (" +getTipo()+") "+ marca +" "+ modelo; }
+    public String toString(){return codigo +" (" +getTipo()+") "+ marca +" "+ modelo;  }
 }

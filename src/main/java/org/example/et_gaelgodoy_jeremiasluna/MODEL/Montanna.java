@@ -62,7 +62,7 @@ public class Montanna extends Bicicleta{
         if (SUSPENSION_RIGIDA.equals(suspension) || SUSPENSION_DELANTERA.equals(suspension)|| SUSPENSION_DOBLE.equals(suspension)){
             this.suspension = suspension;
         }else{
-            throw new IllegalArgumentException("Debe seleccionar la suspension (rígida, delantera, doble).");
+            throw new IllegalArgumentException("Debe seleccionar la suspension (rígida, delantera, doble).") ;
         }
     }
 

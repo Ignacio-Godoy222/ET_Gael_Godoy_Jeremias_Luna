@@ -62,7 +62,7 @@ public class Electrica extends Bicicleta {
             throw new IllegalArgumentException("La autonomía debe estar estar entre ("
             + AUTONOMIA_MINIMA + " y "+ AUTONOMIA_MAXIMA + "). ");
         }
-        this.autonomiaKm = autonomiaKm;
+        this.autonomiaKm = autonomiaKm ;
     }
 
 

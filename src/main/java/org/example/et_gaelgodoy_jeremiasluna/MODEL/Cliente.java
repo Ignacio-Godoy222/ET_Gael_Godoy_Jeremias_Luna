@@ -74,6 +74,6 @@ public class Cliente {
     }
 
     @Override
-    public String toString(){return nombreCompleto +  " (" + telefono + ")";}
+    public String toString(){return nombreCompleto +  " (" + telefono + ")"; }
 
 }
