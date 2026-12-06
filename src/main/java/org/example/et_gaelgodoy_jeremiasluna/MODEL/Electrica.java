@@ -58,7 +58,7 @@ public class Electrica extends Bicicleta {
     }
 
     public void setAutonomiaKm(int autonomiaKm) {
-        if (autonomiaKm < AUTONOMIA_MAXIMA || autonomiaKm > AUTONOMIA_MAXIMA){
+        if (autonomiaKm < AUTONOMIA_MINIMA || autonomiaKm > AUTONOMIA_MAXIMA){
             throw new IllegalArgumentException("La autonomía debe estar estar entre ("
             + AUTONOMIA_MINIMA + " y "+ AUTONOMIA_MAXIMA + "). ");
         }

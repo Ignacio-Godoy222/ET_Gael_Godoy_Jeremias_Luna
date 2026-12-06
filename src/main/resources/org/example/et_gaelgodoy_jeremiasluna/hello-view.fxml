@@ -5,13 +5,13 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<VBox prefHeight="820.0" prefWidth="1220.0" spacing="10.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.et_gaelgodoy_jeremiasluna.controller.MainController">
+<VBox prefHeight="820.0" prefWidth="1220.0" spacing="10.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.et_gaelgodoy_jeremiasluna.CONTROLLER.MainController">
     <padding>
         <Insets bottom="15.0" left="0" right="0" top="0" />
     </padding>
     <children>
 
-        <!-- ===================== 1. ENCABEZADO ===================== -->
+
         <VBox prefHeight="60.0" prefWidth="1196.0" style="-fx-background-color: #1565C0;">
             <padding>
                 <Insets bottom="12.0" left="20.0" right="20.0" top="12.0" />
@@ -26,8 +26,8 @@
             </children>
         </VBox>
 
-        <!-- ===================== 2. INDICADORES I4 ===================== -->
-        <!-- Siempre visibles; el controlador los actualiza después de cada operación. -->
+
+
         <HBox spacing="15.0">
             <padding>
                 <Insets left="20.0" right="20.0" />
@@ -42,14 +42,14 @@
             </children>
         </HBox>
 
-        <!-- ===================== 3. PANELES DE TRABAJO ===================== -->
+
         <HBox spacing="12.0">
             <padding>
                 <Insets left="20.0" right="20.0" />
             </padding>
             <children>
 
-                <!-- 3a. CLIENTES (C4) -->
+
                 <TitledPane collapsible="false" prefWidth="300.0" text="Clientes">
                     <content>
                         <VBox spacing="8.0">
@@ -64,19 +64,19 @@
                     </content>
                 </TitledPane>
 
-                <!-- 3b. REGISTRAR BICICLETA (C1, C5) -->
+
                 <TitledPane collapsible="false" prefWidth="430.0" text="Registrar bicicleta">
                     <content>
                         <VBox spacing="8.0">
                             <children>
-                                <!-- GridPane: grilla de 2 columnas (etiqueta | campo) -->
+
                                 <GridPane hgap="10.0" vgap="6.0">
                                     <columnConstraints>
                                         <ColumnConstraints minWidth="150.0" />
                                         <ColumnConstraints hgrow="ALWAYS" minWidth="220.0" />
                                     </columnConstraints>
                                     <children>
-                                        <!-- Datos comunes -->
+
                                         <Label text="Tipo:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
                                         <ComboBox fx:id="cmbTipo" prefWidth="220.0" promptText="Seleccione..." GridPane.columnIndex="1" GridPane.rowIndex="0" />
                                         <Label text="Código:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
@@ -88,7 +88,7 @@
                                         <Label text="Año de fabricación:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
                                         <TextField fx:id="txtAnio" promptText="2015 - año actual" GridPane.columnIndex="1" GridPane.rowIndex="4" />
 
-                                        <!-- Datos propios: se habilitan según el tipo elegido -->
+
                                         <Label text="Cambios (Urbana):" GridPane.columnIndex="0" GridPane.rowIndex="5" />
                                         <Spinner fx:id="spnCambios" prefWidth="100.0" GridPane.columnIndex="1" GridPane.rowIndex="5" />
                                         <Label text="Suspensión (Montaña):" GridPane.columnIndex="0" GridPane.rowIndex="6" />
@@ -118,7 +118,7 @@
                     </content>
                 </TitledPane>
 
-                <!-- 3c. ARRIENDO Y ESTADO (C6, R2) -->
+
                 <TitledPane collapsible="false" prefWidth="430.0" text="Arriendo y estado (seleccione una fila de la tabla)">
                     <content>
                         <VBox spacing="8.0">
@@ -148,22 +148,22 @@
             </children>
         </HBox>
 
-        <!-- ===================== 4. ÁREA DE MENSAJES ===================== -->
-        <!-- Cada mensaje reemplaza al anterior; nada se muestra por consola. -->
+
+
         <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="36.0" wrapText="true">
             <VBox.margin>
                 <Insets left="20.0" right="20.0" />
             </VBox.margin>
         </Label>
 
-        <!-- ===================== 5. TABLA ===================== -->
+
         <Label style="-fx-font-weight: bold;" text="Bicicletas registradas">
             <font><Font size="17.0" /></font>
             <VBox.margin>
                 <Insets left="20.0" />
             </VBox.margin>
         </Label>
-        <!-- VBox.vgrow="ALWAYS": la tabla crece si se agranda la ventana -->
+
         <TableView fx:id="tblBicicletas" minHeight="220.0" VBox.vgrow="ALWAYS">
             <VBox.margin>
                 <Insets left="20.0" right="20.0" />

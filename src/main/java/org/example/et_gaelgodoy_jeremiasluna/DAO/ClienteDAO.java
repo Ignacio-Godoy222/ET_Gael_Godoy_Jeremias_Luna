@@ -1,4 +1,4 @@
-package org.example.et_gaelgodoy_jeremiasluna.dao;
+package org.example.et_gaelgodoy_jeremiasluna.DAO;
 
 import org.example.et_gaelgodoy_jeremiasluna.bbdd.PersistenciaException;
 import org.example.et_gaelgodoy_jeremiasluna.MODEL.Cliente;

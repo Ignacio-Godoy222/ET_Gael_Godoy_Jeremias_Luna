@@ -1,4 +1,4 @@
-package org.example.et_gaelgodoy_jeremiasluna.dao;
+package org.example.et_gaelgodoy_jeremiasluna.DAO;
 
 import org.example.et_gaelgodoy_jeremiasluna.MODEL.*;
 import org.example.et_gaelgodoy_jeremiasluna.bbdd.ConexionBD;
@@ -45,43 +45,19 @@ public class BicicletaDAOImpl implements BicicletaDAO {
                 String estado = obtenerEstado(rs.getInt("id_estado"));
 
                 Bicicleta bicicleta;
-
-                switch (tipo) {
-
-                    case TIPO_URBANA:
-                        bicicleta = new Urbana(
-                                codigo, marca, modelo, anio,
-                                estado, rs.getInt("cambios")
-                        );
-                        break;
-
-                    case TIPO_MONTANA:
-                        bicicleta = new Montanna(
-                                codigo, marca, modelo, anio,
-                                estado, rs.getString("suspension")
-                        );
-                        break;
-
-                    case TIPO_ELECTRICA:
-                        bicicleta = new Electrica(
-                                codigo, marca, modelo, anio,
-                                estado, rs.getInt("autonomia_km")
-                        );
-                        break;
-
-                    default:
-                        throw new PersistenciaException("Tipo de bicicleta desconocido");
+                if (tipo == TIPO_URBANA) {
+                    bicicleta = new Urbana(codigo, marca, modelo, anio, rs.getInt("cambios"));
+                } else if (tipo == TIPO_MONTANA) {
+                    bicicleta = new Montanna(codigo, marca, modelo, anio, rs.getString("suspension"));
+                } else if (tipo == TIPO_ELECTRICA) {
+                    bicicleta = new Electrica(codigo, marca, modelo, anio, rs.getInt("autonomia_km"));
+                } else {
+                    throw new PersistenciaException("Tipo de bicicleta desconocido");
                 }
 
-                Cliente cliente = buscarCliente(
-                        clientes, rs.getInt("id_cliente")
-                );
+                Cliente cliente = buscarCliente(clientes, rs.getInt("id_cliente"));
 
-                bicicleta.restaurarEstado(
-                        estado,
-                        cliente,
-                        rs.getInt("dias_arriendo")
-                );
+                bicicleta.restaurarEstado(estado, cliente, rs.getInt("dias_arriendo"));
 
                 bicicletas.add(bicicleta);
             }

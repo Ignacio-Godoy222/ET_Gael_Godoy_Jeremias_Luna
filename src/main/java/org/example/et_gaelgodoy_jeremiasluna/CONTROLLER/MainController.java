@@ -1,4 +1,4 @@
-package org.example.et_gaelgodoy_jeremiasluna.controller;
+package org.example.et_gaelgodoy_jeremiasluna.CONTROLLER;
 
 import org.example.et_gaelgodoy_jeremiasluna.bbdd.PersistenciaException;
 import org.example.et_gaelgodoy_jeremiasluna.MODEL.Bicicleta;
@@ -25,19 +25,10 @@ import javafx.scene.control.TextField;
 import java.util.Locale;
 import java.util.Optional;
 
-/**
- * Controlador de la ventana principal (main-view.fxml).
- * <p>
- * Su trabajo es SOLO de pantalla: leer lo que escribió el usuario, pasárselo al Service,
- * y mostrar el resultado (tabla, indicadores y mensajes). Las reglas del negocio NO están
- * aquí, están en BicicletaService.
- * <p>
- * Cada variable con @FXML se conecta con el control que tiene el mismo fx:id en el FXML.
- * Cada método @FXML se conecta con un botón mediante onAction="#nombreDelMetodo".
- */
+
 public class MainController {
 
-    /** Configuración regional de Chile, para mostrar $89.000 (punto de miles). */
+
     private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL");
 
     // ------------------------------------------------------------ indicadores (I4)
@@ -78,18 +69,13 @@ public class MainController {
     @FXML private TableColumn<Bicicleta, String> colValor;
     @FXML private TableColumn<Bicicleta, String> colTotal;
 
-    /** Servicio con las reglas del negocio. */
     private final BicicletaService service = new BicicletaService();
 
-    /** Listas observables: cuando cambian, la tabla y el ComboBox se actualizan solos. */
+
     private final ObservableList<Bicicleta> bicicletas = FXCollections.observableArrayList();
     private final ObservableList<Cliente> clientes = FXCollections.observableArrayList();
 
-    // ================================================================ INICIO
-    /**
-     * JavaFX llama a initialize() automáticamente después de cargar el FXML.
-     * Aquí se configuran los controles y se cargan los datos de la base de datos.
-     */
+
     @FXML
     public void initialize() {
         // Tipos de bicicleta y suspensiones (textos fijos de las clases del modelo).
@@ -128,11 +114,7 @@ public class MainController {
         }
     }
 
-    /**
-     * Le dice a cada columna qué texto mostrar.
-     * setCellValueFactory recibe una lambda: "fila" es el objeto de esa fila y
-     * fila.getValue() es la Bicicleta. Se devuelve un SimpleStringProperty con el texto.
-     */
+
     private void configurarTabla() {
         colCodigo.setCellValueFactory(fila -> new SimpleStringProperty(fila.getValue().getCodigo()));
         colTipo.setCellValueFactory(fila -> new SimpleStringProperty(fila.getValue().getTipo()));
@@ -148,7 +130,7 @@ public class MainController {
     }
 
     // ================================================================ BOTONES
-    /** Botón "Registrar cliente". */
+
     @FXML
     private void onRegistrarCliente() {
         limpiarErrores();
@@ -169,7 +151,7 @@ public class MainController {
         }
     }
 
-    /** Botón "REGISTRAR" (bicicleta). */
+
     @FXML
     private void onRegistrarBicicleta() {
         limpiarErrores();
@@ -192,7 +174,7 @@ public class MainController {
         }
     }
 
-    /** Botón "LIMPIAR". */
+
     @FXML
     private void onLimpiar() {
         limpiarFormularioBicicleta();
@@ -200,7 +182,7 @@ public class MainController {
         mostrarInfo("Formulario limpio.");
     }
 
-    /** Botón "ARRENDAR". */
+
     @FXML
     private void onArrendar() {
         limpiarErrores();
@@ -221,7 +203,7 @@ public class MainController {
         }
     }
 
-    /** Botón "DEVOLVER". */
+
     @FXML
     private void onDevolver() {
         limpiarErrores();
@@ -241,7 +223,6 @@ public class MainController {
         }
     }
 
-    /** Botón "ENVIAR A MANTENCIÓN". */
     @FXML
     private void onEnviarMantencion() {
         limpiarErrores();
@@ -261,7 +242,7 @@ public class MainController {
         }
     }
 
-    /** Botón "TERMINAR MANTENCIÓN". */
+
     @FXML
     private void onTerminarMantencion() {
         limpiarErrores();
@@ -281,7 +262,7 @@ public class MainController {
         }
     }
 
-    /** Botón "ELIMINAR": pide confirmación con un Alert antes de borrar. */
+
     @FXML
     private void onEliminar() {
         limpiarErrores();
@@ -319,14 +300,8 @@ public class MainController {
     }
 
     // ================================================================ VISTA
-    /**
-     * Copia las listas del Service a las listas observables (setAll reemplaza todo el
-     * contenido) y actualiza los indicadores I4.
-     * <p>
-     * Los clientes se vuelven a leer desde la base de datos (son objetos nuevos), por eso
-     * se recuerda el cliente elegido en el ComboBox y se vuelve a seleccionar buscando
-     * el que tenga el mismo id. Así el usuario no tiene que elegirlo de nuevo.
-     */
+
+
     private void refrescarVista() {
         Cliente elegido = cmbCliente.getValue();
 
@@ -344,24 +319,20 @@ public class MainController {
         actualizarIndicadores();
     }
 
-    /** I4: cantidad de bicicletas y suma de los valores calculados. */
+
     private void actualizarIndicadores() {
         lblCantidad.setText("Bicicletas registradas: " + service.cantidadBicicletas());
         lblTotal.setText("Suma de valores calculados: " + formatearPesos(service.sumaValoresCalculados()));
     }
 
-    /**
-     * Habilita solo el campo propio del tipo elegido (setDisable(true) lo deja gris).
-     *
-     * @param tipo tipo elegido (o null si no hay ninguno).
-     */
+
     private void habilitarCamposPorTipo(String tipo) {
         spnCambios.setDisable(!BicicletaService.URBANA.equals(tipo));
         cmbSuspension.setDisable(!BicicletaService.MONTANA.equals(tipo));
         txtAutonomia.setDisable(!BicicletaService.ELECTRICA.equals(tipo));
     }
 
-    /** Deja el formulario de bicicleta vacío. */
+
     private void limpiarFormularioBicicleta() {
         cmbTipo.setValue(null);
         txtCodigo.clear();
@@ -374,7 +345,7 @@ public class MainController {
     }
 
     // ================================================================ TEXTOS DE LA TABLA
-    /** @return nombre del cliente, o "—" si no está arrendada. */
+
     private String textoCliente(Bicicleta bicicleta) {
         if (bicicleta.getCliente() == null) {
             return "—";
@@ -382,7 +353,7 @@ public class MainController {
         return bicicleta.getCliente().getNombreCompleto();
     }
 
-    /** @return días del arriendo, o "—" si no está arrendada. */
+
     private String textoDias(Bicicleta bicicleta) {
         if (bicicleta.getDiasArriendo() == 0) {
             return "—";
@@ -390,7 +361,7 @@ public class MainController {
         return String.valueOf(bicicleta.getDiasArriendo());
     }
 
-    /** @return valor diario calculado; si tiene descuento R4 se agrega " (-10 %)". */
+
     private String textoValor(Bicicleta bicicleta) {
         String texto = formatearPesos(service.valorCalculado(bicicleta));
         if (service.tieneDescuento(bicicleta)) {
@@ -399,7 +370,7 @@ public class MainController {
         return texto;
     }
 
-    /** @return total del arriendo actual, o "—" si no está arrendada. */
+
     private String textoTotal(Bicicleta bicicleta) {
         if (!Bicicleta.ESTADO_ARRENDADA.equals(bicicleta.getEstado())) {
             return "—";
@@ -407,7 +378,7 @@ public class MainController {
         return formatearPesos(service.valorTotalArriendo(bicicleta));
     }
 
-    /** @return por ejemplo "$89.000". */
+
     private String formatearPesos(double valor) {
         return String.format(LOCALE_CL, "$%,.0f", valor);
     }
@@ -423,12 +394,7 @@ public class MainController {
         return "";
     }
 
-    /**
-     * Pinta de rojo el control del campo que falló y deja el cursor ahí
-     * (mismo switch que marcarError en SonidoSur).
-     *
-     * @param campo nombre del campo que viene en la ValidacionException.
-     */
+
     private void marcarError(String campo) {
         Control control = switch (campo) {
             case "nombreCliente" -> txtNombreCliente;
@@ -452,7 +418,7 @@ public class MainController {
         }
     }
 
-    /** Quita el borde rojo de todos los controles. */
+
     private void limpiarErrores() {
         Control[] controles = new Control[]{txtNombreCliente, txtTelefono, cmbTipo, txtCodigo, txtMarca,
                 txtModelo, txtAnio, spnCambios, cmbSuspension, txtAutonomia, cmbCliente, txtDias, tblBicicletas};
@@ -461,27 +427,21 @@ public class MainController {
         }
     }
 
-    /** Mensaje verde. */
+
     private void mostrarExito(String mensaje) {
         mostrarMensaje(mensaje, "#1e8449");
     }
 
-    /** Mensaje azul. */
+
     private void mostrarInfo(String mensaje) {
         mostrarMensaje(mensaje, "#1f618d");
     }
 
-    /** Mensaje rojo. */
+
     private void mostrarError(String mensaje) {
         mostrarMensaje(mensaje, "#c0392b");
     }
 
-    /**
-     * Muestra un texto en el área de mensajes con el color indicado.
-     *
-     * @param mensaje texto.
-     * @param color   color en formato #RRGGBB.
-     */
     private void mostrarMensaje(String mensaje, String color) {
         lblMensaje.setText(mensaje);
         lblMensaje.setStyle("-fx-text-fill: " + color + "; -fx-font-weight: bold;");

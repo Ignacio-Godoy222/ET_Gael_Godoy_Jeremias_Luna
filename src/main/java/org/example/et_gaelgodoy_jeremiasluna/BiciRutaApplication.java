@@ -11,7 +11,7 @@ public class BiciRutaApplication extends Application {
     public void start(Stage stage) throws Exception {
 
         FXMLLoader fxmlLoader = new FXMLLoader(
-                BiciRutaApplication.class.getResource("view/main-view.fxml")
+                BiciRutaApplication.class.getResource("hello-view.fxml")
         );
 
         Scene scene = new Scene(fxmlLoader.load(), 1220, 820);

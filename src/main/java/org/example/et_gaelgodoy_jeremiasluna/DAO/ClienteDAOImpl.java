@@ -1,4 +1,4 @@
-package org.example.et_gaelgodoy_jeremiasluna.dao;
+package org.example.et_gaelgodoy_jeremiasluna.DAO;
 
 import org.example.et_gaelgodoy_jeremiasluna.MODEL.Cliente;
 import org.example.et_gaelgodoy_jeremiasluna.bbdd.ConexionBD;
@@ -24,7 +24,6 @@ public class ClienteDAOImpl implements ClienteDAO {
             while (rs.next()) {
 
                 Cliente cliente = new Cliente(
-                        rs.getInt("id"),
                         rs.getString("nombre_completo"),
                         rs.getString("telefono")
                 );
