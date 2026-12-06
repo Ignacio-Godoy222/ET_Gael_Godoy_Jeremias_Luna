@@ -1,4 +1,4 @@
 package org.example.et_gaelgodoy_jeremiasluna.DAO;
 
-public class ClienteDAO {
+public interface ClienteDAO {
 }
